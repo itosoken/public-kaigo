@@ -1,0 +1,16 @@
+<p>介護福祉士国試ナビに掲載している20人を、歌の動画と解説で紹介します。動画は順番に公開していきます。</p>
+<iframe id="hp_kaigo_jinbutsu" name="hp_kaigo_jinbutsu" src="https://itosoken.github.io/public-kaigo/hp_kaigo_jinbutsu.html" title="介護福祉士 歌で覚える！人物シリーズ" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen style="display:block;width:100%;height:4200px;border:0;background:#fff;"></iframe>
+<details style="margin:16px 0;"><summary style="cursor:pointer;font-weight:bold;">紹介している20人の名前とキーワード</summary><p><b>福祉の理念・ソーシャルワーク</b><br>ヴォルフェンスベルガー, W.（ソーシャルロール・ヴァロリゼーション）、ニィリエ, B.（ノーマライゼーションの8つの原理）、バンク-ミケルセン, N.（ノーマライゼーションの理念の創始者）、糸賀一雄（『この子らを世の光に』）、エド・ロバーツ（自立生活運動（IL運動））、リッチモンド, M.（ソーシャル・ケース・ワーク）、バイステック, F.（ケースワークの7原則）<br><b>発達と心理</b><br>エリクソン, E.（発達段階、ライフサイクル）、ピアジェ, J.（認知発達段階）、ハヴィガースト, R.（発達課題）、ライチャード, S.（老年期の性格類型）、コールバーグ, L.（道徳性判断の発達理論）、マズロー, A.（欲求階層説）、スキャモン, R.（発達曲線）<br><b>障害受容・喪失・ケア</b><br>フランクル, V.（価値の類型（創造価値・体験価値・態度価値））、ミルトン・メイヤロフ（『ケアの本質』）、上田敏（障害受容の心理的過程）、ストローブ, M. とシュト, H.（悲嘆のモデル（喪失志向と回復志向））、キットウッド, T.（パーソン・センタード・ケア）、キューブラー・ロス, E.（死の受容過程）</p></details>
+<script>
+(function(){
+  var f = document.getElementById("hp_kaigo_jinbutsu");
+  if (!f) return;
+  window.addEventListener("message", function(e){
+    if (e.origin !== "https://itosoken.github.io" || e.source !== f.contentWindow || !e.data) return;
+    if (e.data.type === "hp-kaigo-height") f.style.height = e.data.height + "px";
+    if (e.data.type === "hp-kaigo-scroll") window.scrollTo(0, Math.max(0, f.getBoundingClientRect().top + window.pageYOffset + e.data.top - 90));
+  });
+  function ask(){ f.contentWindow.postMessage("hp-kaigo-ask", "https://itosoken.github.io"); }
+  f.addEventListener("load", ask); ask();
+})();
+</script>

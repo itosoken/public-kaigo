@@ -96,7 +96,7 @@ mark{background:var(--yel);color:#14201a;font-weight:700;padding:0 .15em;border-
 .ok em{color:var(--ok)}.ng em{color:#c01038}
 .go,.nx{min-height:46px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;padding:0 22px}.go:disabled{opacity:.45}
 .res{background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:10px}.res strong{font-size:18px}
-.nv{display:flex;gap:10px;justify-content:space-between;margin-top:26px}
+.nv{display:flex;gap:10px;justify-content:space-between;margin-top:26px}.nx.up{white-space:nowrap;background:var(--yel);color:#14201a;font-weight:900;padding:0 14px}.nv .nx{flex:1}
 #reg{border-top:2px solid var(--ink);padding-block:20px 60px}#reg summary{font-weight:900;font-size:19px;min-height:44px;cursor:pointer}
 .r{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .r input{min-height:44px;border:2px solid var(--line);border-radius:8px;background:none;padding:0 10px;width:100%}.r span{font-weight:700}.r small{grid-column:2/-1}
@@ -194,7 +194,7 @@ function person(p,a){cur=p;mode='p';document.body.classList.add('open');const i=
  <section class="pt" id="s2"><h3>これがポイント</h3>${sen('juyo',160,'黄色の言葉を覚えよう！','覚えたら、下の問題に挑戦です。')}${p.b.s.map(s=>`<h4>${esc(s[0])}</h4><${s[1]?'ol':'ul'} class="ls">${s[2].map(x=>`<li>${em(x)}</li>`).join('')}</${s[1]?'ol':'ul'}>`).join('')}<h4>試験ではここを押さえる</h4><ul>${p.b.k.map(x=>`<li>${em(x)}</li>`).join('')}</ul></section>${p.nav?`<p class="n">国試ナビ2027　${esc(p.nav)}ページ</p>`:''}
  <h3>出題された回　<small>第25〜38回で${p.n14}問</small></h3><dl class="ex">${p.h14.map((k,j)=>`<div class="${k.length?'on':''}"><dt>${j+25}回</dt><dd>${k.length?k.map(x=>'問'+x).join('<br>'):'－'}</dd></div>`).join('')}</dl>
  <h3 id="s3">${r.length?'過去問を解く':'問題を解く'}</h3>${clr(p)?sen('niko',112,'この人物はクリア済みです！','忘れたころに、もう一度解いてみよう。'):sen('fure',150,`さあ、${p.ids.length}問に挑戦！　がんばろう！`,'すべて正解すると「クリア」の桜が咲きます。')}<div class="pgw" aria-live="polite">${prog(p)}</div>${[...r,own(p)].map(card).join('')}
- <div class="pgw">${prog(p)}</div><button class="tl" data-g="">一覧へ戻る</button><div class="nv"><button class="nx" data-p="${P[(i+P.length-1)%P.length].slug}">前の人物</button><button class="nx" data-p="${P[(i+1)%P.length].slug}">次の人物</button></div></div>`;
+ <div class="pgw">${prog(p)}</div><button class="tl" data-g="">一覧へ戻る</button><div class="nv"><button class="nx" data-p="${P[(i+P.length-1)%P.length].slug}">前の人物</button><button class="nx up" type="button">▲ 上へ</button><button class="nx" data-p="${P[(i+1)%P.length].slug}">次の人物</button></div></div>`;
  list()}
 function trend(){cur=null;mode='t';document.body.classList.add('open');const N=[...Array(14).keys()],s=[...P].sort((a,b)=>b.total-a.total||a.no-b.no);
  $('pane').innerHTML=`<div class="hd"><button id="back">一覧へ戻る</button><div class="cat">介護福祉士<b>国家試験</b></div><h2>14年の出題傾向</h2><p>第25〜38回　合計の多い順。<b>丸を押すと、その回の過去問を解けます。</b>黄色の縁の丸は、その回に2問以上出題されています。</p></div><div class="bd">${sen('yubi',104,'よく出る人物から始めよう！','上にいる人物ほど、出題回数が多くなっています。')}<table class="tr"><thead><tr><th>人物</th>${N.map(j=>`<th>${j+25}</th>`).join('')}<th>計</th></tr></thead><tbody>${s.map(p=>`<tr><th><button data-p="${p.slug}">${esc(p.name)}</button></th>${p.h14.map((k,j)=>`<td>${k.length?(j>=0?`<button class="dot" data-g="q-${j+25}-${p.slug}" aria-label="${esc(p.name)} 第${j+25}回の過去問${k.length}問を開く"><i class="${k.length>1?'d':''}"></i></button>`:`<span class="nd" role="img" aria-label="${esc(p.name)} 第${j+25}回に${k.length}問"><i class="${k.length>1?'d':''}"></i></span>`):''}</td>`).join('')}<td>${p.total}</td></tr>`).join('')}</tbody><tfoot><tr><th>出題された人数</th>${N.map(j=>`<td>${P.filter(p=>p.h14[j].length).length}</td>`).join('')}<td></td></tr></tfoot></table></div>`;list()}
@@ -243,6 +243,9 @@ hot?.ready?hot.ready(start):start(hot?.data);
 
 
 
+
+
+<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".nx.up");if(!b)return;var p=document.getElementById("pane");if(p)p.scrollTo({top:0,behavior:"smooth"});window.scrollTo({top:0,behavior:"smooth"})});</script>
 
 <!--RB-->
 <style>
